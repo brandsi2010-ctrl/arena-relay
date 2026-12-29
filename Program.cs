@@ -11,6 +11,7 @@ app.UseWebSockets(new WebSocketOptions {KeepAliveInterval=TimeSpan.FromSeconds(1
 app.MapGet("/",()=>"Arena relay online");
 app.MapGet("/rooms",(HttpContext c)=>{
  c.Response.Headers.CacheControl="no-store";
+ c.Response.Headers.AccessControlAllowOrigin="*"; // 브라우저(아이패드) 판에서도 방 목록을 볼 수 있게
  lock(gate)return Results.Json(rooms.Values.Where(r=>!r.Started).Select(r=>new {
   code=r.Code,title=r.Title,players=r.Members.Count,locked=r.Password.Length>0
  }).ToArray());
