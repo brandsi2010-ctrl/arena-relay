@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1798522098|8795118';
+const CACHE_VERSION = '1798525794|5274870';
 /** @type {string} */
 const CACHE_PREFIX = 'PROJECT: LEGENDS-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
@@ -164,3 +164,6 @@ self.addEventListener('message', (event) => {
 	});
 });
 
+
+self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',(e)=>e.waitUntil(self.clients.claim()));
