@@ -1,6 +1,6 @@
-// PROJECT LEGENDS 2.6
+// PROJECT LEGENDS 2.7
 // 페이지는 항상 인터넷에서 먼저 받고(안 되면 저장본), 지문이 붙은 큰 파일만 저장해 두고 쓴다.
-const C='legends-6593be17aed2-98dc4d5c6235-8a7c7d57f7da',KEEP=/\?v=/;
+const C='legends-479c9029fc62-6e062f765480-8a7c7d57f7da',KEEP=/\?v=/;
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==C&&(k.startsWith('legends-')||k.startsWith('PROJECT: LEGENDS')))await caches.delete(k);await self.clients.claim();})()));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin||u.pathname.endsWith('version.json'))return;
