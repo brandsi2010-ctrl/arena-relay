@@ -3,7 +3,7 @@
 	<head>
 <script>
 // 새 버전이 올라왔으면 스스로 새로 고친다: 처음 열었을 때, 그리고 다른 앱에 5분 넘게 갔다 돌아왔을 때
-window.LEGENDS_VER='d9c6a43bc62c';
+window.LEGENDS_VER='a2a5ea6aa444';
 (function(){let away=0;const chk=async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).web;
 if(v&&v!==window.LEGENDS_VER&&sessionStorage.getItem('tried')!==v){sessionStorage.setItem('tried',v);const g=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(g)await g.update();location.reload();}}catch(e){}};
 chk();document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(away&&Date.now()-away>300000)chk();});})();
@@ -11,9 +11,9 @@ chk();document.addEventListener('visibilitychange',()=>{if(document.hidden)away=
 <script>
 // 엔진 파일을 압축해 두고 받으면서 푼다(내려받는 양 38MB -> 9MB)
 (function(){const F=window.fetch.bind(window);window.fetch=function(u,o){const s=String(u&&u.url||u);
-if(/index\.pck(\?|$)/.test(s))return F(s.split('?')[0]+'?v=d9c6a43bc62c',o);
+if(/index\.pck(\?|$)/.test(s))return F(s.split('?')[0]+'?v=a2a5ea6aa444',o);
 if(!/index\.wasm(\?|$)/.test(s))return F(u,o);
-return F(s.replace('index.wasm','index.wasm.gz')+'?v=c0ed502fe600',o).then(r=>r.ok?new Response(r.body.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/wasm'}}):r);};})();
+return F(s.replace('index.wasm','index.wasm.gz')+'?v=493ad51736c9',o).then(r=>r.ok?new Response(r.body.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/wasm'}}):r);};})();
 </script>
 <script>
 // 소리: 무음 스위치와 상관없이 나게 하고, 손을 떼는 순간마다 멈춘 소리를 다시 켠다(아이폰·아이패드)
@@ -137,7 +137,7 @@ body {
 
 		<script src="index.js?v=8a7c7d57f7da"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":24837356,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":24847180,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
